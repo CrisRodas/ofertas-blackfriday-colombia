@@ -1,13 +1,9 @@
-const { chromium } = require('playwright-core');
 const fs = require('fs');
+const { abrir } = require('./navegador');
 const money = (s) => (s ? Number(s.replace(/\./g, '').replace(/,/g, '')) : null);
 
 (async () => {
-  const browser = await chromium.launch({
-    executablePath: 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-    headless: true,
-  });
-  const ctx = await browser.newContext({ locale: 'es-CO', viewport: { width: 1400, height: 1000 } });
+  const { browser, ctx } = await abrir();
   const page = await ctx.newPage();
   await page.goto('https://www.falabella.com.co/falabella-co/collection/black-friday', { waitUntil: 'domcontentloaded', timeout: 45000 });
   await page.waitForTimeout(6000);
