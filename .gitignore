@@ -1,0 +1,8 @@
+node_modules/
+.kiro/
+*.bak
+*.log
+*.png
+reportes-blackfriday/
+*.docx
+*.pdf
