@@ -44,14 +44,30 @@ async function prepararAmazon(ctx) {
   try {
     await p.goto('https://www.amazon.com/', { waitUntil: 'domcontentloaded', timeout: 45000 });
     await p.waitForTimeout(3000);
+    console.log('Amazon página inicial:', await p.title());
+    // Página intermedia "Continuar comprando" que Amazon muestra a veces.
+    const seguir = p.locator('button:has-text("Continue shopping"), button:has-text("Continuar comprando")').first();
+    if (await seguir.count()) {
+      await seguir.click().catch(() => {});
+      await p.waitForTimeout(3000);
+    }
     const destino = await p.locator('#glow-ingress-line2').innerText().catch(() => '');
     if (!/Colombia/i.test(destino)) {
-      await p.click('#nav-global-location-popover-link', { timeout: 10000 });
-      await p.waitForSelector('#GLUXCountryList', { timeout: 10000 });
-      await p.selectOption('#GLUXCountryList', 'CO');
-      await p.waitForTimeout(1000);
-      const listo = p.locator('.a-popover-footer button, button[name="glowDoneButton"]').first();
-      await listo.click({ timeout: 10000 }).catch(() => {});
+      // Mismo cambio que hace el selector "Enviar a" de Amazon, llamado directamente.
+      const r = await p.evaluate(async () => {
+        const html = await (await fetch('/portal-migration/hz/glow/get-rendered-address-selections?deviceType=desktop&pageType=Gateway&storeContext=NoStoreName&actionSource=desktop-modal', { credentials: 'include' })).text();
+        const token = (html.match(/CSRF_TOKEN\s*:\s*"([^"]+)"/) || [])[1];
+        if (!token) return 'sin token';
+        const res = await fetch('/portal-migration/hz/glow/address-change?actionSource=glow', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'content-type': 'application/json', 'anti-csrftoken-a2z': token },
+          body: JSON.stringify({ locationType: 'COUNTRY', district: 'CO', countryCode: 'CO', storeContext: 'generic', deviceType: 'web', pageType: 'Gateway', actionSource: 'glow' }),
+        });
+        return res.status + ' ' + (await res.text()).slice(0, 120);
+      });
+      console.log('Cambio de destino:', r);
+      await p.reload({ waitUntil: 'domcontentloaded' });
       await p.waitForTimeout(3000);
     }
     const final = await p.locator('#glow-ingress-line2').innerText().catch(() => '');
