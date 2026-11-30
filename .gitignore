@@ -6,3 +6,6 @@ node_modules/
 reportes-blackfriday/
 *.docx
 *.pdf
+__pycache__/
+*.json.bak
+historial/*.tmp

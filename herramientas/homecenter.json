@@ -1,0 +1,67 @@
+[
+ {
+  "tienda": "Homecenter",
+  "nombre": "LG Lavadora Secadora 2 En 1 Carga Frontal 20 Kg Aidd Wd20egnts6p Gris Grafito ★★★★ ★",
+  "precio": 4199900,
+  "precioAnterior": 7799900,
+  "descuento": 46,
+  "calificacion": 4.0,
+  "resenas": "2",
+  "imagen": "https://media.falabella.com/homecenterCO/3028234_1/public",
+  "enlace": "https://www.homecenter.com.co/homecenter-co/product/3028234/lavadora-secadora-2-en-1-carga-frontal-20-kg-aidd-wd20egnts6p-gris-grafito/3028234/",
+  "envioCosto": null,
+  "envio": null
+ },
+ {
+  "tienda": "Homecenter",
+  "nombre": "LG Lavadora Secadora 2 en 1 22 Kg WD22VV2S6B ★★★★ ★",
+  "precio": 4199900,
+  "precioAnterior": 7899900,
+  "descuento": 46,
+  "calificacion": 4.0,
+  "resenas": "41",
+  "imagen": "https://media.falabella.com/homecenterCO/587213_1/public",
+  "enlace": "https://www.homecenter.com.co/homecenter-co/product/587213/lavadora-secadora-2-en-1-22-kg-wd22vv2s6b/587213/",
+  "envioCosto": null,
+  "envio": null
+ },
+ {
+  "tienda": "Homecenter",
+  "nombre": "IMUSA Licuadora Imusa Powermix Plus, 5 Velocidades, 2L, 550 Watts, Negra ★★★★ ★",
+  "precio": 89900,
+  "precioAnterior": 169900,
+  "descuento": 47,
+  "calificacion": 4.0,
+  "resenas": "42",
+  "imagen": "https://media.falabella.com/homecenterCO/459070_1/public",
+  "enlace": "https://www.homecenter.com.co/homecenter-co/product/459070/licuadora-imusa-powermix-plus-5-velocidades-2l-550-watts-negra/459070/",
+  "envioCosto": null,
+  "envio": null
+ },
+ {
+  "tienda": "Homecenter",
+  "nombre": "IMUSA Licuadora IMUSA Powermix Glass 2 Velocidades + Función de pulso 550 Watts Negra ★★★★ ★",
+  "precio": 99900,
+  "precioAnterior": 219900,
+  "descuento": 54,
+  "calificacion": 4.0,
+  "resenas": "27",
+  "imagen": "https://media.falabella.com/homecenterCO/679085_1/public",
+  "enlace": "https://www.homecenter.com.co/homecenter-co/product/679085/licuadora-imusa-powermix-glass-2-velocidades-funcion-de-pulso-550-watts-negra/679085/",
+  "envioCosto": null,
+  "envio": null
+ },
+ {
+  "tienda": "Homecenter",
+  "nombre": "BOSCH Calentador Bosch 10 litros Tiro forzado Gas natural ★★★★ ★",
+  "precio": 1109900,
+  "precioAnterior": 1746900,
+  "descuento": 36,
+  "calificacion": 4.0,
+  "resenas": "26",
+  "imagen": "https://media.falabella.com/homecenterCO/326667_1/public",
+  "enlace": "https://www.homecenter.com.co/homecenter-co/product/326667/calentador-bosch-10-litros-tiro-forzado-gas-natural/326667/",
+  "envioCosto": null,
+  "envio": null
+ }
+]
