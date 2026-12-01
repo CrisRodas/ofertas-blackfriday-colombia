@@ -34,6 +34,10 @@ JS = r"""
     // Homecenter muestra estrellas como caracteres ★ coloreados (la primera parte es la llena).
     const st = c.querySelector('.product-rating .stars span');
     const rc = c.querySelector('.product-rating .rating-count');
+    // Homecenter (diseño nuevo): estrellas como íconos cs-icon-star-filled / star-half_filled y conteo en .reviews.
+    const pr = c.querySelector('.product-ratings');
+    const iconos = pr ? pr.querySelectorAll('.cs-icon-star-filled').length + 0.5 * pr.querySelectorAll('.cs-icon-star-half_filled').length : null;
+    const rv = pr ? pr.querySelector('.reviews') : null;
     let im = (src && src.srcset) || (img && (img.currentSrc || img.src)) || null;
     if (im && im.startsWith('data:')) im = (img && (img.dataset.src || img.getAttribute('data-src'))) || null;
     out.push({
@@ -42,6 +46,8 @@ JS = r"""
       text: c.innerText.replace(/\n+/g, ' | '),
       estrellas: st ? (st.textContent.match(/★/g) || []).length : null,
       conteo: rc ? rc.textContent.replace(/\D/g, '') : null,
+      iconos: iconos,
+      conteoIconos: rv ? rv.textContent.replace(/\D/g, '') : null,
       // Listados en grilla de Falabella: calificación exacta en data-rating.
       rating: (c.querySelector('.ratings[data-rating]') || {}).dataset?.rating || null,
       resenas: ((c.querySelector('.reviewCount') || {}).textContent || '').replace(/\D/g, '') || null,
@@ -78,6 +84,9 @@ def parsear(r, tienda, media):
         nombre = re.split(r"\s\|\s\d(?:\.\d)?\s\|\s\(", t)[0]
     elif r.get("estrellas") and r.get("conteo"):
         cal, n = float(r["estrellas"]), r["conteo"]
+        nombre = re.split(r"\s\|\s\(\d+\)", t)[0]
+    elif r.get("iconos") and r.get("conteoIconos"):
+        cal, n = float(r["iconos"]), r["conteoIconos"]
         nombre = re.split(r"\s\|\s\(\d+\)", t)[0]
     else:
         return None
